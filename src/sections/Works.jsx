@@ -1,189 +1,152 @@
-import React, { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import AnimatedHeader from "../components/AnimatedHeader";
 import { projects } from "../constants";
 import { MdArrowOutward } from "react-icons/md";
 import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
+
+const ProjectTools = ({ frameworks }) => (
+  <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm leading-loose md:text-base">
+    {frameworks.map((framework) => (
+      <span key={framework.id}>{framework.name}</span>
+    ))}
+  </div>
+);
 
 const Works = () => {
-  const text = `The alchemy of chaos and vision 
-   where hands shape what 
-  the soul whispers`;
-  const [currentIndex, setCurrentIndex] = useState(null);
-
+  const [previewProject, setPreviewProject] = useState(null);
   const previewRef = useRef(null);
-  const overlayRefs = useRef([]);
 
-  const mouse = useRef({ x: 0, y: 0 });
-
-  useGSAP(() => {
-    gsap.set(previewRef.current, { xPercent: -50, yPercent: -50 });
-
-    gsap.from("#project", {
-      y: 100,
-      opacity: 0,
-      delay: 0.5,
-      duration: 1,
-      stagger: 0.3,
-      ease: "back.out",
-      scrollTrigger: {
-        trigger: "#project",
-      },
-    });
-  }, []);
-
-  const handleMouseEnter = (index) => {
-    if (window.innerWidth < 768) return;
-    setCurrentIndex(index);
-
-    const el = overlayRefs.current[index];
-    if (!el) return;
-
-    gsap.killTweensOf(el);
-    gsap.fromTo(
-      el,
-      {
-        clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)",
-      },
-      {
-        clipPath: "polygon(0 0, 100% 0, 100% 100%, 0% 100%)",
-        duration: 0.15,
-        ease: "power2.out",
-      },
-    );
-
+  const canPreview = (event) =>
+    event.pointerType === "mouse" &&
+    window.matchMedia(
+      "(min-width: 768px) and (hover: hover) and (prefers-reduced-motion: no-preference)",
+    ).matches;
+  const movePreview = (event, immediate = false) => {
+    if (!canPreview(event)) return;
+    const width = previewRef.current.offsetWidth;
+    const height = previewRef.current.offsetHeight;
     gsap.to(previewRef.current, {
-      opacity: 1,
-      scale: 1,
-      duration: 0.4,
-      ease: "power4.out",
+      x: Math.max(
+        16,
+        Math.min(event.clientX + 24, window.innerWidth - width - 16),
+      ),
+      y: Math.max(
+        16,
+        Math.min(event.clientY + 24, window.innerHeight - height - 16),
+      ),
+      duration: immediate ? 0 : 0.25,
       overwrite: "auto",
+      ease: "power2.out",
     });
   };
-
-  const handleMouseLeave = (index) => {
-    if (window.innerWidth < 768) return;
-
-    const el = overlayRefs.current[index];
-    if (!el) return;
-
-    gsap.killTweensOf(el);
-    gsap.to(el, {
-      clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)",
+  const showPreview = (event, project) => {
+    if (!canPreview(event)) return;
+    setPreviewProject(project);
+    movePreview(event, true);
+    gsap.to(previewRef.current, {
+      autoAlpha: 1,
       duration: 0.2,
-      ease: "power2.in",
-    });
-
-    gsap.to(previewRef.current, {
-      opacity: 0,
-      scale: 0.95,
-      duration: 0.3,
-      ease: "power2.inOut",
-      overwrite: "auto",
-      onComplete: () => {
-        setCurrentIndex(null);
-      }
-    });
-  };
-
-  const handleMouseMove = (e) => {
-    if (window.innerWidth < 768) return;
-    const { clientX, clientY } = e;
-
-    gsap.to(previewRef.current, {
-      x: clientX,
-      y: clientY,
-      duration: 0.8,
-      ease: "power3.out",
       overwrite: "auto",
     });
   };
+  const hidePreview = () =>
+    gsap.to(previewRef.current, {
+      autoAlpha: 0,
+      duration: 0.15,
+      overwrite: "auto",
+    });
 
   return (
     <section
       id="work"
-      className="flex min-h-screen flex-col"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => {
-        gsap.to(previewRef.current, { opacity: 0, duration: 0.3 });
-      }}
+      tabIndex={-1}
+      aria-label="Selected work"
+      className="flex min-h-screen flex-col pb-16"
     >
       <AnimatedHeader
-        title={"works"}
-        subTitle={"Build. Burnish. Begin again"}
-        text={text}
-        textColor={"text-black"}
-        withScrollTrigger={true}
+        title="works"
+        subTitle="Selected work"
+        text={`The alchemy of chaos and vision\nwhere hands shape what\nthe soul whispers`}
+        textColor="text-black"
       />
-      <div className="relative flex flex-col font-light">
-        {projects.map((project, index) => (
-          <div
+      <div className="grid gap-12 px-6 md:grid-cols-2 md:gap-8 md:px-10">
+        {projects.slice(0, 2).map((project) => (
+          <a
             key={project.id}
-            id="project"
-            className="group relative flex cursor-pointer flex-col gap-1 py-5 md:gap-0"
-            onMouseEnter={() => handleMouseEnter(index)}
-            onMouseLeave={() => handleMouseLeave(index)}
+            href={project.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group block min-w-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-black"
           >
+            <div className="mb-6 flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl bg-black/5 p-3 md:p-5">
+              <img
+                src={project.image}
+                alt={`${project.name} website preview`}
+                className="h-full w-full rounded-md object-contain transition-transform duration-500 motion-safe:group-hover:scale-[1.025]"
+                decoding="async"
+              />
+            </div>
+            <div className="mb-3 flex items-start justify-between gap-4 border-b border-black/30 pb-4">
+              <h3 className="text-[26px] leading-tight font-light lg:text-[32px]">
+                {project.name}
+              </h3>
+              <MdArrowOutward
+                aria-hidden="true"
+                className="mt-1 size-6 shrink-0"
+              />
+            </div>
+            <ProjectTools frameworks={project.frameworks} />
+          </a>
+        ))}
+      </div>
+      <div className="mt-16 px-6 md:px-10">
+        <h3 className="mb-6 text-base">More projects</h3>
+        <div onPointerLeave={hidePreview}>
+          {projects.slice(2).map((project) => (
             <a
-              href={`${project.href}`}
+              key={project.id}
+              href={project.href}
               target="_blank"
               rel="noopener noreferrer"
+              onPointerEnter={(event) => showPreview(event, project)}
+              onPointerMove={movePreview}
+              onPointerLeave={hidePreview}
+              onClick={hidePreview}
+              className="group hover:text-DarkLava block border-t border-black/40 py-6 transition-colors last:border-b focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
             >
-              {/* overlay */}
-              <div
-                ref={(el) => {
-                  overlayRefs.current[index] = el;
-                }}
-                className="clip-path absolute inset-0 -z-10 hidden bg-black duration-200 md:block"
-              />
-
-              {/* title */}
-              <div className="flex justify-between px-10 text-black transition-all duration-500 md:group-hover:px-12 md:group-hover:text-white">
-                <h2 className="text-[26px] leading-none lg:text-[32px]">
+              <div className="mb-2 flex items-start justify-between gap-4">
+                <h4 className="text-[26px] leading-tight font-light lg:text-[32px]">
                   {project.name}
-                </h2>
-                <MdArrowOutward className="size-5 md:size-6" />
-              </div>
-              {/* divider */}
-              <div className="h-0.5 w-full bg-black/80" />
-              {/* framework */}
-              <div className="transtion-all flex gap-x-5 px-10 text-xs leading-loose uppercase duration-500 md:text-sm md:group-hover:px-12">
-                {project.frameworks.map((framework) => (
-                  <p
-                    key={framework.id}
-                    className="text-black transition-colors duration-500 md:group-hover:text-white"
-                  >
-                    {framework.name}
-                  </p>
-                ))}
-              </div>
-              {/* mobile preview image */}
-              <div className="relative flex h-[400px] items-center justify-center px-10 md:hidden">
-                <img
-                  src={project.bgImage}
-                  alt={`${project.name}-bg-image`}
-                  className="h-full w-full rounded-md object-cover brightness-[30%]"
-                />
-                <img
-                  src={project.image}
-                  alt={`${project.name}-image`}
-                  className="absolute rounded-xl bg-center px-14"
+                </h4>
+                <MdArrowOutward
+                  aria-hidden="true"
+                  className="mt-1 size-6 shrink-0"
                 />
               </div>
+              <ProjectTools frameworks={project.frameworks} />
+              <img
+                src={project.image}
+                alt={`${project.name} website preview`}
+                loading="lazy"
+                decoding="async"
+                className="mt-5 aspect-[16/10] w-full rounded-xl bg-black/5 object-contain p-3 md:hidden"
+              />
             </a>
-          </div>
-        ))}
-        {/* desktop Flaoting preview image */}
-        <div
-          ref={previewRef}
-          className="pointer-events-none fixed top-0 left-0 z-50 hidden aspect-[16/10] w-[420px] overflow-hidden rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.3)] opacity-0 md:block"
-        >
-          <img
-            src={currentIndex !== null ? projects[currentIndex].image : ""}
-            alt="preview"
-            className={`h-full w-full scale-110 object-cover transition-opacity duration-300 ${currentIndex !== null ? 'opacity-100' : 'opacity-0'}`}
-          />
+          ))}
         </div>
+      </div>
+      <div
+        ref={previewRef}
+        aria-hidden="true"
+        className="bg-primary pointer-events-none invisible fixed top-0 left-0 z-50 hidden aspect-[16/10] w-[min(360px,40vw)] overflow-hidden rounded-xl p-3 opacity-0 shadow-[0_20px_50px_rgba(0,0,0,0.2)] motion-reduce:!hidden md:block"
+      >
+        {previewProject && (
+          <img
+            src={previewProject.image}
+            alt=""
+            className="h-full w-full rounded-md object-contain"
+          />
+        )}
       </div>
     </section>
   );

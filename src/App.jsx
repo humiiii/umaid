@@ -87,10 +87,10 @@ const App = () => {
       >
         <Navbar />
         <Hero start={heroStart} />
-        <Services />
-        <Words />
-        <About />
         <Works />
+        <Services />
+        <About />
+        <Words />
         <Banner />
         <Contact />
         <Analytics />

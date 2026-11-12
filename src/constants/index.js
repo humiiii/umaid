@@ -68,7 +68,7 @@ export const wordsData = [
 export const projects = [
   {
     id: 1,
-    name: "Intern at Ai4Bharat",
+    name: "Intern at AI4Bharat",
     description: "",
     href: "https://ai4bharat.iitm.ac.in/",
     image: "/assets/projects/ai4bharat.png",
@@ -90,8 +90,8 @@ export const projects = [
     bgImage: "/assets/backgrounds/poster.jpg",
     frameworks: [
       { id: 1, name: "React" },
-      { id: 2, name: "Tailwind" },
-      { id: 3, name: "ReactRouter" },
+      { id: 2, name: "Tailwind CSS" },
+      { id: 3, name: "React Router" },
       { id: 4, name: "GSAP" },
     ],
   },
@@ -105,7 +105,7 @@ export const projects = [
     frameworks: [
       { id: 1, name: "HTML" },
       { id: 2, name: "CSS" },
-      { id: 3, name: "JS" },
+      { id: 3, name: "JavaScript" },
       { id: 4, name: "GSAP" },
     ],
   },
@@ -118,22 +118,22 @@ export const projects = [
     bgImage: "/assets/backgrounds/poster.jpg",
     frameworks: [
       { id: 1, name: "React" },
-      { id: 2, name: "Tailwind" },
+      { id: 2, name: "Tailwind CSS" },
       { id: 3, name: "GSAP" },
     ],
   },
   {
     id: 5,
-    name: "ochi Website clone",
+    name: "Ochi Website clone",
     description: "",
     href: "https://humiiii.github.io/ochi/",
     image: "/assets/projects/ochi.png",
     bgImage: "/assets/backgrounds/curtains.jpg",
     frameworks: [
       { id: 1, name: "React" },
-      { id: 2, name: "TailwindCss" },
-      { id: 3, name: "FramerMotion" },
-      { id: 4, name: "LocomotiveJs" },
+      { id: 2, name: "Tailwind CSS" },
+      { id: 3, name: "Framer Motion" },
+      { id: 4, name: "Locomotive Scroll" },
     ],
   },
   {
@@ -147,8 +147,8 @@ export const projects = [
       { id: 1, name: "HTML" },
       { id: 2, name: "CSS" },
       { id: 3, name: "GSAP" },
-      { id: 4, name: "LocomotiveJs" },
-      { id: 5, name: "SwiperJs" },
+      { id: 4, name: "Locomotive Scroll" },
+      { id: 5, name: "Swiper.js" },
     ],
   },
 ];
