@@ -1,97 +1,67 @@
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import React from "react";
+const expertise = [
+  {
+    title: "Interfaces",
+    description:
+      "Responsive frontends with a careful eye for layout, usability, and the details that make an interface feel right.",
+    tools: "React / Next.js / Tailwind CSS",
+  },
+  {
+    title: "Architecture",
+    description:
+      "Connecting the interface to application state, APIs, and data, with a foundation that stays clear as the project grows.",
+    tools: "APIs / Redux / Django / Databases",
+  },
+  {
+    title: "Motion & delivery",
+    description:
+      "Bringing the experience together through considered animation, smooth interactions, and consistency across devices.",
+    tools: "GSAP / Web animation / Deployment",
+  },
+];
 
-gsap.registerPlugin(ScrollTrigger);
-
-const Services = () => {
-  const containerRef = React.useRef(null);
-
-  useGSAP(
-    () => {
-      const isMobile = window.innerWidth < 768;
-      const scrubValue = 1; // Adds smoothing/inertia
-
-      gsap.to("#title_service_1", {
-        xPercent: isMobile ? 120 : 20,
-        force3D: true,
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: scrubValue,
-        },
-      });
-
-      gsap.to("#title_service_2", {
-        xPercent: isMobile ? -150 : -30,
-        force3D: true,
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: scrubValue,
-        },
-      });
-
-      gsap.to("#title_service_3", {
-        xPercent: isMobile ? 150 : 100,
-        force3D: true,
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: scrubValue,
-        },
-      });
-
-      gsap.to("#title_service_4", {
-        xPercent: isMobile ? -180 : -100,
-        force3D: true,
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: scrubValue,
-        },
-      });
-    },
-    { scope: containerRef },
-  );
-
-  return (
-    <section
-      ref={containerRef}
-      className="contact-text-responsive mt-20 mb-42 overflow-hidden text-center leading-snug font-light"
-    >
-      <div id="title_service_1" className="capitalize">
-        <p>architecture</p>
-      </div>
-      <div
-        id="title_service_2"
-        className="flex translate-x-16 items-center justify-center gap-4 capitalize"
+const Services = () => (
+  <section
+    id="expertise"
+    tabIndex={-1}
+    aria-labelledby="expertise-title"
+    className="px-6 py-20 md:px-10 md:py-28"
+  >
+    <div className="mb-14 grid gap-6 md:grid-cols-[1fr_2fr] md:gap-12">
+      <p className="text-base">Expertise</p>
+      <h2
+        id="expertise-title"
+        className="max-w-[14ch] text-[clamp(2.75rem,6.5vw,6rem)] leading-[1.02] font-light tracking-tight"
       >
-        <p className="font-normal">development</p>
-        <div className="bg-gold h-1 w-20 flex-shrink-0 md:h-1 md:w-32" />
-        <p>deployment</p>
-      </div>
-      <div
-        id="title_service_3"
-        className="flex -translate-x-48 items-center justify-center gap-4"
-      >
-        <p className="uppercase">api</p>
-        <span>s</span>
-        <div className="bg-gold h-1 w-20 flex-shrink-0 md:h-1 md:w-32" />
-        <p className="font-normal capitalize">frontends</p>
-        <div className="bg-gold h-1 w-20 flex-shrink-0 md:h-1 md:w-32" />
-        <p className="capitalize">scalability</p>
-      </div>
-      <div id="title_service_4" className="translate-x-48">
-        <p className="capitalize">databases</p>
-      </div>
-    </section>
-  );
-};
+        Structure. Detail.
+        <br />
+        <span className="text-DarkLava">Motion.</span>
+      </h2>
+    </div>
+    <div className="border-t border-black/30">
+      {expertise.map((item) => (
+        <article
+          key={item.title}
+          className="grid gap-5 border-b border-black/30 py-8 md:grid-cols-2 md:gap-16 md:py-10"
+        >
+          <h3 className="flex items-start gap-5 text-[clamp(2rem,3.5vw,3.5rem)] leading-tight font-light">
+            <span
+              aria-hidden="true"
+              className="bg-gold mt-[0.5em] h-2 w-2 shrink-0 rounded-full"
+            />
+            {item.title}
+          </h3>
+          <div className="max-w-[48ch] space-y-5">
+            <p className="text-DarkLava text-base leading-relaxed md:text-lg">
+              {item.description}
+            </p>
+            <p className="text-sm leading-relaxed text-black/65">
+              {item.tools}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+);
 
 export default Services;
