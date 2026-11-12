@@ -1,8 +1,9 @@
-import React, { useRef } from "react";
-import AnimatedTextLines from "../components/AnimatedTextLines";
+import { createElement, useRef } from "react";
+import AnimatedTextLines from "./AnimatedTextLines";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import useReducedMotion from "../hooks/useReducedMotion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,102 +14,47 @@ const AnimatedHeader = ({
   textColor,
   start = false,
   withScrollTrigger = false,
+  as: headingTag = "h2",
 }) => {
-  const contextRef = useRef(null);
   const headerRef = useRef(null);
-
+  const reducedMotion = useReducedMotion();
   useGSAP(
     () => {
-      // if start===true, play immediately, once
-      if (start) {
-        const tl = gsap.timeline();
-        tl.from(contextRef.current, {
-          y: 60,
-          duration: 2.5,
-          ease: "power4.out",
-        });
-        
-        // Stagger subtitle and title
-        const subtitle = headerRef.current.querySelector('p');
-        const titleEl = headerRef.current.querySelector('h1');
-        
-        tl.from(
-          [subtitle, titleEl],
-          { 
-            opacity: 0, 
-            y: 40, 
-            duration: 2, 
-            ease: "power4.out",
-            stagger: 0.15
-          },
-          "<+0.3",
-        );
-        return;
-      }
-
-      if (withScrollTrigger) {
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: contextRef.current,
-            start: "top 80%",
-            once: true,
-          },
-        });
-        tl.from(contextRef.current, {
-          y: 60,
-          duration: 2.5,
-          ease: "power4.out",
-        });
-
-        // Stagger subtitle and title
-        const subtitle = headerRef.current.querySelector('p');
-        const titleEl = headerRef.current.querySelector('h1');
-
-        tl.from(
-          [subtitle, titleEl],
-          { 
-            opacity: 0, 
-            y: 40, 
-            duration: 2, 
-            ease: "power4.out",
-            stagger: 0.15 
-          },
-          "<+0.3",
-        );
-      }
+      if (reducedMotion || (!start && !withScrollTrigger)) return;
+      gsap.from(headerRef.current, {
+        y: 24,
+        duration: 1.2,
+        ease: "power3.out",
+        scrollTrigger:
+          withScrollTrigger && !start
+            ? { trigger: headerRef.current, start: "top 85%", once: true }
+            : undefined,
+      });
     },
-    // Re-run this effect any time `start` or `withScrollTrigger` changes
-    [start, withScrollTrigger],
+    {
+      scope: headerRef,
+      dependencies: [start, withScrollTrigger, reducedMotion],
+      revertOnUpdate: true,
+    },
   );
 
   return (
-    <div ref={contextRef}>
-      <div style={{ clipPath: "polygon(0 0,100% 0,100% 100%,0 100%)" }}>
-        <div
-          ref={headerRef}
-          className="flex flex-col justify-center gap-12 pt-16 sm:gap-16"
-        >
-          <p
-            className={`px-10 text-xs font-light tracking-wide ${textColor} uppercase sm:text-base`}
-          >
-            {subTitle}
-          </p>
-          <div className="px-10">
-            <h1
-              className={`banner-text-responsive flex flex-col flex-wrap gap-12 ${textColor} pb-1 sm:pb-4 uppercase sm:gap-16  md:block`}
-            >
-              {title}
-            </h1>
-          </div>
+    <div ref={headerRef} className={textColor}>
+      <div className="flex flex-col gap-10 pt-16 sm:gap-16">
+        <p className="px-6 text-base font-light md:px-10">{subTitle}</p>
+        <div className="px-6 md:px-10">
+          {createElement(
+            headingTag,
+            { className: "banner-text-responsive pb-2 uppercase sm:pb-4" },
+            title,
+          )}
         </div>
       </div>
-      <div className={`relative px-10 ${textColor}`}>
-        <div className="absolute inset-x-0 border-t-2" />
-        <div className="py-12 text-end sm:py-16">
+      <div className="border-t-2 px-6 md:px-10">
+        <div className="flex justify-end py-10 sm:py-14">
           <AnimatedTextLines
-            className="value-text-responsive font-light uppercase"
+            className="max-w-[48ch] text-right font-light"
             text={text}
-            start={start}
           />
         </div>
       </div>

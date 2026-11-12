@@ -5,12 +5,9 @@
 @font-face {
   font-family: "Amiamie";
   src:
-    url("/fonts/amiamie/woff2/Amiamie-Regular.woff2")
-      format("woff2"),
-    url("/fonts/amiamie/otf/Amiamie-Regular.otf")
-      format("opentype"),
-    url("/fonts/amiamie/ttf/Amiamie-Regular.ttf")
-      format("truetype");
+    url("/fonts/amiamie/woff2/Amiamie-Regular.woff2") format("woff2"),
+    url("/fonts/amiamie/otf/Amiamie-Regular.otf") format("opentype"),
+    url("/fonts/amiamie/ttf/Amiamie-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -20,12 +17,9 @@
 @font-face {
   font-family: "Amiamie";
   src:
-    url("/fonts/amiamie/woff2/Amiamie-Italic.woff2")
-      format("woff2"),
-    url("/fonts/amiamie/otf/Amiamie-Italic.otf")
-      format("opentype"),
-    url("/fonts/amiamie/ttf/Amiamie-Italic.ttf")
-      format("truetype");
+    url("/fonts/amiamie/woff2/Amiamie-Italic.woff2") format("woff2"),
+    url("/fonts/amiamie/otf/Amiamie-Italic.otf") format("opentype"),
+    url("/fonts/amiamie/ttf/Amiamie-Italic.ttf") format("truetype");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -35,12 +29,9 @@
 @font-face {
   font-family: "Amiamie";
   src:
-    url("/fonts/amiamie/woff2/Amiamie-Light.woff2")
-      format("woff2"),
-    url("/fonts/amiamie/otf/Amiamie-Light.otf")
-      format("opentype"),
-    url("/fonts/amiamie/ttf/Amiamie-Light.ttf")
-      format("truetype");
+    url("/fonts/amiamie/woff2/Amiamie-Light.woff2") format("woff2"),
+    url("/fonts/amiamie/otf/Amiamie-Light.otf") format("opentype"),
+    url("/fonts/amiamie/ttf/Amiamie-Light.ttf") format("truetype");
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -50,12 +41,9 @@
 @font-face {
   font-family: "Amiamie";
   src:
-    url("/fonts/amiamie/woff2/Amiamie-LightItalic.woff2")
-      format("woff2"),
-    url("/fonts/amiamie/otf/Amiamie-LightItalic.otf")
-      format("opentype"),
-    url("/fonts/amiamie/ttf/Amiamie-LightItalic.ttf")
-      format("truetype");
+    url("/fonts/amiamie/woff2/Amiamie-LightItalic.woff2") format("woff2"),
+    url("/fonts/amiamie/otf/Amiamie-LightItalic.otf") format("opentype"),
+    url("/fonts/amiamie/ttf/Amiamie-LightItalic.ttf") format("truetype");
   font-weight: 300;
   font-style: italic;
   font-display: swap;
@@ -65,12 +53,9 @@
 @font-face {
   font-family: "Amiamie";
   src:
-    url("/fonts/amiamie/woff2/Amiamie-Black.woff2")
-      format("woff2"),
-    url("/fonts/amiamie/otf/Amiamie-Black.otf")
-      format("opentype"),
-    url("/fonts/amiamie/ttf/Amiamie-Black.ttf")
-      format("truetype");
+    url("/fonts/amiamie/woff2/Amiamie-Black.woff2") format("woff2"),
+    url("/fonts/amiamie/otf/Amiamie-Black.otf") format("opentype"),
+    url("/fonts/amiamie/ttf/Amiamie-Black.ttf") format("truetype");
   font-weight: 900;
   font-style: normal;
   font-display: swap;
@@ -80,12 +65,9 @@
 @font-face {
   font-family: "Amiamie";
   src:
-    url("/fonts/amiamie/woff2/Amiamie-BlackItalic.woff2")
-      format("woff2"),
-    url("/fonts/amiamie/otf/Amiamie-BlackItalic.otf")
-      format("opentype"),
-    url("/fonts/amiamie/ttf/Amiamie-BlackItalic.ttf")
-      format("truetype");
+    url("/fonts/amiamie/woff2/Amiamie-BlackItalic.woff2") format("woff2"),
+    url("/fonts/amiamie/otf/Amiamie-BlackItalic.otf") format("opentype"),
+    url("/fonts/amiamie/ttf/Amiamie-BlackItalic.ttf") format("truetype");
   font-weight: 900;
   font-style: italic;
   font-display: swap;
@@ -95,12 +77,9 @@
 @font-face {
   font-family: "Amiamie-Round";
   src:
-    url("/fonts/amiamie/woff2/Amiamie-RegularRound.woff2")
-      format("woff2"),
-    url("/fonts/amiamie/otf/Amiamie-RegularRound.otf")
-      format("opentype"),
-    url("/fonts/amiamie/ttf/Amiamie-RegularRound.ttf")
-      format("truetype");
+    url("/fonts/amiamie/woff2/Amiamie-RegularRound.woff2") format("woff2"),
+    url("/fonts/amiamie/otf/Amiamie-RegularRound.otf") format("opentype"),
+    url("/fonts/amiamie/ttf/Amiamie-RegularRound.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -109,12 +88,9 @@
 @font-face {
   font-family: "Amiamie-Round";
   src:
-    url("/fonts/amiamie/woff2/Amiamie-BlackRound.woff2")
-      format("woff2"),
-    url("/fonts/amiamie/otf/Amiamie-BlackRound.otf")
-      format("opentype"),
-    url("/fonts/amiamie/ttf/Amiamie-BlackRound.ttf")
-      format("truetype");
+    url("/fonts/amiamie/woff2/Amiamie-BlackRound.woff2") format("woff2"),
+    url("/fonts/amiamie/otf/Amiamie-BlackRound.otf") format("opentype"),
+    url("/fonts/amiamie/ttf/Amiamie-BlackRound.ttf") format("truetype");
   font-weight: 900;
   font-style: normal;
   font-display: swap;
@@ -123,12 +99,9 @@
 @font-face {
   font-family: "Amiamie-Round";
   src:
-    url("/fonts/amiamie/woff2/Amiamie-BlackItalicRound.woff2")
-      format("woff2"),
-    url("/fonts/amiamie/otf/Amiamie-BlackItalicRound.otf")
-      format("opentype"),
-    url("/fonts/amiamie/ttf/Amiamie-BlackItalicRound.ttf")
-      format("truetype");
+    url("/fonts/amiamie/woff2/Amiamie-BlackItalicRound.woff2") format("woff2"),
+    url("/fonts/amiamie/otf/Amiamie-BlackItalicRound.otf") format("opentype"),
+    url("/fonts/amiamie/ttf/Amiamie-BlackItalicRound.ttf") format("truetype");
   font-weight: 900;
   font-style: italic;
   font-display: swap;
@@ -167,6 +140,49 @@ body {
   font-family: var(--font-amiamie);
 }
 
+@utility banner-text-responsive {
+  font-size: clamp(3.25rem, 10.5vw, 9.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+@utility value-text-responsive {
+  @apply md:text-[24px] lg:text-[26px];
+}
+
+@utility marquee-text-responsive {
+  @apply text-[28px] sm:text-[36px] lg:text-[42px];
+}
+
+/* Only the remaining marquee needs a compositing hint. */
+.marquee-track {
+  will-change: transform;
+}
+
+@utility contact-text-responsive {
+  @apply text-[42px] sm:text-[52px] md:text-[62px] lg:text-[100px];
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+section[id] {
+  scroll-margin-top: 1rem;
+}
+section[id]:focus,
+footer[id]:focus {
+  outline: none;
+}
+.reading-copy {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+@media (min-width: 768px) {
+  .reading-copy {
+    font-size: 1.125rem;
+  }
+}
 .menu-media-wrapper img {
   width: 100%;
   height: 100%;
@@ -395,28 +411,35 @@ body {
   }
 }
 
-@utility clip-path {
-  clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
-}
 
-@utility banner-text-responsive {
-  @apply text-[64px] leading-9 sm:text-[118px] sm:leading-16 md:text-[126px] lg:text-[152px] lg:leading-20;
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: black;
+  color: white;
+  transform: translateY(-200%);
 }
-
-@utility value-text-responsive {
-  @apply md:text-[24px] lg:text-[26px];
+.skip-link:focus {
+  transform: translateY(0);
 }
-
-@utility marquee-text-responsive {
-  @apply text-[28px] sm:text-[36px] lg:text-[42px];
-}
-
-/* Optimization for GPU acceleration */
-.marquee-track, 
-[id^="title_service_"] {
-  will-change: transform;
-}
-
-@utility contact-text-responsive {
-  @apply text-[42px] sm:text-[52px] md:text-[62px] lg:text-[100px];
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .marquee-track {
+    transform: none !important;
+    will-change: auto;
+  }
 }

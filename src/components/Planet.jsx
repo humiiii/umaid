@@ -7,14 +7,14 @@ import { useGLTF } from "@react-three/drei";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 
-export function Planet({ start, isMobile, ...props }) {
+export function Planet({ start, isMobile, reducedMotion, ...props }) {
   const shapeContainer = useRef(null);
   const shperesContainer = useRef(null);
   const ringContainer = useRef(null);
   const { nodes, materials } = useGLTF("/models/Planet.glb");
 
   useGSAP(() => {
-    if (!start) return;
+    if (!start || reducedMotion) return;
 
     const tl = gsap.timeline();
     tl.from(shapeContainer.current.position, {
@@ -44,7 +44,7 @@ export function Planet({ start, isMobile, ...props }) {
       },
       "<",
     );
-  }, [start]);
+  }, [start, reducedMotion]);
 
   return (
     <group ref={shapeContainer} {...props} dispose={null}>
