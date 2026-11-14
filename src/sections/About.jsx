@@ -1,66 +1,148 @@
-import React, { useRef } from "react";
-import AnimatedHeader from "../components/AnimatedHeader";
-import AnimatedTextLines from "../components/AnimatedTextLines";
+import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import useReducedMotion from "../hooks/useReducedMotion";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const About = () => {
-  const text = `I took the one less traveled by and 
-  that has made all the difference
-    { Robert Frost }`;
-  const aboutText1 = `To be nobody but yourself in a world which is doing its best to make you like everybody else means to fight the hardest battle. 
-  { E.E. Cummings }`;
-  const aboutText2 = `
-  From earning a Gold Medal in Advanced Skiing to leading teams in football and cricket championships, my journey blends athletic precision with technical passion. A proud alumnus of Tyndale Biscoe School and Cluster University Srinagar, I’ve cultivated a strong foundation in both academics and extracurricular excellence. My internship at IIT Madras sharpened my skills using React, Next.js, bringing performance-driven apps to life.
-`;
+  const sectionRef = useRef(null);
+  const contentRef = useRef(null);
+  const reducedMotion = useReducedMotion();
 
-  const imgRef = useRef(null);
+  useGSAP(
+    () => {
+      if (reducedMotion) return;
 
-  useGSAP(() => {
-    gsap.to("#about", {
-      scale: 0.95,
-      scrollTrigger: {
-        trigger: "#about",
-        start: "bottom 80%",
-        end: "bottom 20%",
-        scrub: true,
-      },
-      ease: "power1.inOut",
-    });
-    gsap.set(imgRef.current, {
-      clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0% 100%)",
-    });
-    gsap.to(imgRef.current, {
-      clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
-      duration: 2,
-      ease: "power4.out",
-      scrollTrigger: { trigger: imgRef.current },
-    });
-  });
+      gsap.to(sectionRef.current, {
+        scale: 0.95,
+        transformOrigin: "center bottom",
+        ease: "power1.inOut",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "bottom bottom",
+          end: "bottom 20%",
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      gsap.from("[data-about-reveal]", {
+        y: 28,
+        duration: 1,
+        stagger: 0.1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: contentRef.current,
+          start: "top 82%",
+          once: true,
+          fastScrollEnd: true,
+        },
+      });
+    },
+    { scope: sectionRef, dependencies: [reducedMotion], revertOnUpdate: true },
+  );
   return (
-    <section id="about" className="min-h-screen rounded-b-4xl bg-black">
-      <AnimatedHeader
-        title={"about"}
-        subTitle={"Precision meets poetry"}
-        text={text}
-        textColor={"text-white"}
-        withScrollTrigger={true}
-      />
-      <div className="flex flex-col items-center justify-between gap-16 px-10 pb-16 text-xl font-light tracking-wide text-white/60 md:text-2xl lg:flex-row lg:text-3xl">
-        <img
-          ref={imgRef}
-          className="w-md rounded-3xl"
-          src="/images/me.jpeg"
-          alt="umaid"
-        />
-        <div className="flex flex-col gap-6 text-justify">
-          <AnimatedTextLines
-            className={"w-full text-white/90"}
-            text={aboutText1}
+    <section
+      ref={sectionRef}
+      id="about"
+      tabIndex={-1}
+      aria-labelledby="about-title"
+      className="text-primary overflow-hidden rounded-4xl bg-black px-6 py-16 md:px-10 md:py-24"
+    >
+      <div className="mb-10 flex items-center justify-between border-b border-white/25 pb-5 text-sm md:mb-16">
+        <p className="flex items-center gap-3">
+          <span
+            aria-hidden="true"
+            className="bg-gold h-1.5 w-1.5 rounded-full"
           />
-          <AnimatedTextLines className={"w-full text-lg"} text={aboutText2} />
-        </div>
+          About me
+        </p>
+        <span className="hidden font-light text-white/50 sm:inline">
+          Beyond the interface
+        </span>
       </div>
+      <div
+        ref={contentRef}
+        className="mx-auto grid max-w-[72rem] items-start gap-10 lg:grid-cols-[1.35fr_0.85fr] lg:gap-12"
+      >
+        <div>
+          <h2
+            id="about-title"
+            data-about-reveal
+            className="max-w-[14ch] text-[clamp(2.8rem,5.6vw,5.75rem)] leading-[1.02] font-light tracking-[-0.045em]"
+          >
+            Developer by craft.
+            <br />
+            <span className="text-gold">Athlete at heart.</span>
+          </h2>
+          <div
+            data-about-reveal
+            className="mt-8 max-w-[60ch] space-y-5 text-base leading-relaxed font-light text-white/70 md:mt-10 md:text-lg"
+          >
+            <p>
+              I build interfaces with React and Next.js, with a careful eye for
+              detail and a love for bringing them to life through motion.
+            </p>
+            <p>
+              My internship at IIT Madras sharpened that craft. Away from the
+              screen, skiing, football, and cricket have taught me the same
+              things I bring to my work: focus, patience, and the value of a
+              good team.
+            </p>
+          </div>
+          <dl
+            data-about-reveal
+            className="mt-10 grid gap-6 border-t border-white/20 pt-6 text-base leading-relaxed font-light sm:grid-cols-2 lg:mt-12"
+          >
+            <div>
+              <dt className="mb-2 text-xs tracking-widest text-white/45 uppercase">
+                Foundation
+              </dt>
+              <dd>
+                Tyndale Biscoe School
+                <br />
+                Cluster University Srinagar
+              </dd>
+            </div>
+            <div>
+              <dt className="mb-2 text-xs tracking-widest text-white/45 uppercase">
+                Beyond code
+              </dt>
+              <dd>
+                Gold Medal in Advanced Skiing
+                <br />
+                Football &amp; cricket championships
+              </dd>
+            </div>
+          </dl>
+        </div>
+        <figure
+          data-about-reveal
+          className="w-full max-w-[28rem] lg:justify-self-end"
+        >
+          <img
+            width="3024"
+            height="4032"
+            className="aspect-[4/5] w-full rounded-2xl object-cover object-[50%_62%]"
+            src="/images/me.jpeg"
+            alt="Portrait of M. Umaid Rather beside a lake"
+            loading="lazy"
+          />
+          <figcaption className="mt-4 flex justify-between gap-4 text-sm font-light text-white/50">
+            <span>M. Umaid Rather</span>
+            <span>A moment outside.</span>
+          </figcaption>
+        </figure>
+      </div>
+      <blockquote className="mx-auto mt-12 flex max-w-[72rem] flex-col gap-3 border-t border-white/20 pt-6 font-light text-white/55 md:mt-16 md:flex-row md:items-baseline md:justify-between">
+        <p className="max-w-[60ch] text-base leading-relaxed">
+          “I took the one less traveled by, and that has made all the
+          difference.”
+        </p>
+        <cite className="shrink-0 text-sm not-italic">Robert Frost</cite>
+      </blockquote>
     </section>
   );
 };
