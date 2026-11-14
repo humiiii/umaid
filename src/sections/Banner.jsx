@@ -17,7 +17,7 @@ const Banner = () => {
   ];
 
   return (
-    <section className="mt-16 flex min-h-screen flex-col items-center justify-between gap-12 ">
+    <div className="mt-16 flex flex-col items-center gap-12 py-12">
       <Marquee items={items} />
       <div className="contact-text-responsive overflow-hidden text-center font-light">
         <p>
@@ -28,13 +28,16 @@ const Banner = () => {
         </p>
       </div>
       <Marquee
+        href="#contact"
+        label="Contact me — view email and contact details"
         items={items2}
         reverse={true}
         className="border-y-2 bg-transparent text-black"
         iconClassName="stroke-gold stroke-2 text-primary"
         icon="material-symbols-light:square"
+        decorative={true}
       />
-    </section>
+    </div>
   );
 };
 

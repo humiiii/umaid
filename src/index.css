@@ -412,6 +412,10 @@ footer[id]:focus {
 }
 
 
+.contact-footer a:hover {
+  color: var(--color-primary);
+  text-decoration-color: var(--color-gold);
+}
 .skip-link {
   position: fixed;
   top: 1rem;
