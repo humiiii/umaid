@@ -1,437 +1,297 @@
-import React, { useRef, useEffect, useState } from "react";
-import { socials } from "../constants";
-import gsap from "gsap";
+import { useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
-import { CustomEase, SplitText } from "gsap/all";
-import Lenis from "lenis";
-import { Link } from "react-scroll";
+import gsap from "gsap";
+import { useLenis } from "lenis/react";
+import { socials } from "../constants";
+import EmailContact from "../components/EmailContact";
+import useReducedMotion from "../hooks/useReducedMotion";
 
-const StaggeredLink = ({ title, to, index, onClick, className, onMouseEnter, onMouseLeave }) => {
-  const containerRef = useRef(null);
-  const { contextSafe } = useGSAP({ scope: containerRef });
+const menuItems = [
+  { id: "work", title: "Work" },
+  { id: "expertise", title: "Expertise" },
+  { id: "about", title: "About" },
+  { id: "contact", title: "Contact" },
+];
 
-  const handleMouseEnter = contextSafe(() => {
-    gsap.to(containerRef.current.querySelectorAll(".primary"), {
-      y: "-100%",
-      stagger: 0.03,
-      duration: 0.4,
-      ease: "hop",
-      overwrite: true,
-    });
-    gsap.to(containerRef.current.querySelectorAll(".secondary"), {
-      y: "-100%",
-      stagger: 0.03,
-      duration: 0.4,
-      ease: "hop",
-      overwrite: true,
-    });
-    if (onMouseEnter) onMouseEnter();
-  });
-
-  const handleMouseLeave = contextSafe(() => {
-    gsap.to(containerRef.current.querySelectorAll(".primary"), {
-      y: "0%",
-      stagger: 0.03,
-      duration: 0.4,
-      ease: "hop",
-      overwrite: true,
-    });
-    gsap.to(containerRef.current.querySelectorAll(".secondary"), {
-      y: "0%",
-      stagger: 0.03,
-      duration: 0.4,
-      ease: "hop",
-      overwrite: true,
-    });
-    if (onMouseLeave) onMouseLeave();
-  });
-
-  return (
-    <div className="menu-link-wrapper" ref={containerRef}>
-      <span className="menu-link-index font-inter">{index < 10 ? `0${index + 1}` : index + 1}</span>
-      <Link
-        to={to}
-        smooth={true}
-        duration={5000}
-        offset={0}
-        onClick={onClick}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        className={`${className} cursor-pointer inline-block`}
-      >
-        {title.split("").map((char, i) => (
-          <span key={i} className="char-container overflow-hidden relative" style={{ display: "inline-block" }}>
-            <span className="char-inner primary block">{char === " " ? "\u00A0" : char}</span>
-            <span className="char-inner secondary absolute top-full left-0 block">{char === " " ? "\u00A0" : char}</span>
-          </span>
-        ))}
-      </Link>
-    </div>
-  );
-};
-
-const StaggeredSocial = ({ title, href, className }) => {
-  const containerRef = useRef(null);
-  const { contextSafe } = useGSAP({ scope: containerRef });
-
-  const onMouseEnter = contextSafe(() => {
-    gsap.to(containerRef.current.querySelectorAll(".primary"), {
-      y: "-100%",
-      stagger: 0.03,
-      duration: 0.4,
-      ease: "hop",
-      overwrite: true,
-    });
-    gsap.to(containerRef.current.querySelectorAll(".secondary"), {
-      y: "-100%",
-      stagger: 0.03,
-      duration: 0.4,
-      ease: "hop",
-      overwrite: true,
-    });
-  });
-
-  const onMouseLeave = contextSafe(() => {
-    gsap.to(containerRef.current.querySelectorAll(".primary"), {
-      y: "0%",
-      stagger: 0.03,
-      duration: 0.4,
-      ease: "hop",
-      overwrite: true,
-    });
-    gsap.to(containerRef.current.querySelectorAll(".secondary"), {
-      y: "0%",
-      stagger: 0.03,
-      duration: 0.4,
-      ease: "hop",
-      overwrite: true,
-    });
-  });
-
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      onMouseEnter={onMouseEnter}
-      onMouseLeave={onMouseLeave}
-      className={`${className} inline-block relative`}
-      ref={containerRef}
-    >
-      {title.split("").map((char, i) => (
-        <span key={i} className="char-container overflow-hidden relative" style={{ display: "inline-block", height: "1.2em" }}>
-          <span className="char-inner primary block">{char === " " ? "\u00A0" : char}</span>
-          <span className="char-inner secondary absolute top-full left-0 block">{char === " " ? "\u00A0" : char}</span>
-        </span>
-      ))}
-    </a>
-  );
-};
+const menuControlClassName =
+  "border-primary/30 text-primary flex min-h-11 cursor-pointer items-center gap-3 rounded-full border bg-black px-4 text-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black md:min-h-9";
 
 const Navbar = () => {
-  // Refs for DOM elements
-  const menuToggleBtnRef = useRef(null);
-  const menuOverlayRef = useRef(null);
-  const menuOverlayContentRef = useRef(null);
-  const menuMediaWrapperRef = useRef(null);
-  const menuToggleLabelRef = useRef(null);
-  const hamburgerIconRef = useRef(null);
-  const menuColRefs = useRef([]);
-
-  // State
-  const [activeImage, setActiveImage] = useState("/images/me.jpeg");
-  const mediaImgRef = useRef(null);
-
-  const handleHover = (imagePath) => {
-    if (activeImage === imagePath) return;
-    
-    gsap.to(mediaImgRef.current, {
-      opacity: 0,
-      scale: 1.1,
-      duration: 0.4,
-      ease: "power2.inOut",
-      onComplete: () => {
-        setActiveImage(imagePath);
-        gsap.fromTo(mediaImgRef.current, 
-          { opacity: 0, scale: 1.2 },
-          { opacity: 0.5, scale: 1, duration: 0.6, ease: "power2.out" }
-        );
-      }
-    });
-  };
-
+  const dialogRef = useRef(null);
+  const menuButtonRef = useRef(null);
+  const destinationRef = useRef(null);
+  const openingRef = useRef(null);
+  const closingRef = useRef(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const [showBurger, setShowBurger] = useState(true);
+  const lenis = useLenis();
+  const reducedMotion = useReducedMotion();
 
-  // Store split text instances
-  const splitTextByContainerRef = useRef([]);
-  const lenisRef = useRef(null);
+  useGSAP(
+    () => {
+      if (!isMenuOpen || reducedMotion) return;
+      openingRef.current = gsap
+        .timeline()
+        .fromTo(
+          dialogRef.current,
+          { clipPath: "inset(0 0 100% 0)" },
+          { clipPath: "inset(0 0 0% 0)", duration: 0.55, ease: "power3.inOut" },
+        )
+        .fromTo(
+          ".menu-link-label",
+          { yPercent: 115 },
+          { yPercent: 0, duration: 0.65, stagger: 0.065, ease: "power3.out" },
+          0.22,
+        )
+        .fromTo(
+          "[data-menu-meta]",
+          { y: 12, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.45, stagger: 0.05 },
+          0.4,
+        );
+      return () => {
+        closingRef.current?.kill();
+        closingRef.current = null;
+      };
+    },
+    {
+      scope: dialogRef,
+      dependencies: [isMenuOpen, reducedMotion],
+      revertOnUpdate: true,
+    },
+  );
 
-  useEffect(() => {
-    gsap.registerPlugin(CustomEase, SplitText);
-    CustomEase.create("hop", ".87,.0,.13,1");
-
-    // ✅ Set initial hidden state so menu doesn't flash on reload
-    gsap.set(menuOverlayRef.current, {
-      clipPath: "polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)",
-    });
-    gsap.set(menuOverlayContentRef.current, { yPercent: -50 });
-    gsap.set(menuMediaWrapperRef.current, { opacity: 0 });
-
-    // Lenis smooth scroll
-    const lenis = new Lenis();
-    lenisRef.current = lenis;
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
+  const openMenu = () => {
+    if (dialogRef.current.open) return;
+    dialogRef.current.showModal();
+    setIsMenuOpen(true);
+    lenis?.stop();
+  };
+  const closeMenu = () => {
+    if (closingRef.current || !dialogRef.current.open) return;
+    openingRef.current?.kill();
+    if (reducedMotion) {
+      dialogRef.current.close();
+      return;
     }
-    requestAnimationFrame(raf);
-
-    // SplitText for menu items
-    const initializeSplitText = () => {
-      splitTextByContainerRef.current = [];
-      menuColRefs.current.forEach((container) => {
-        if (!container) return;
-        const textElements = container.querySelectorAll("a, p");
-        let containerSplits = [];
-        textElements.forEach((element) => {
-          const split = SplitText.create(element, {
-            type: "lines",
-            mask: "lines",
-            linesClass: "line",
-          });
-          containerSplits.push(split);
-          gsap.set(split.lines, { y: "-110%" });
-        });
-        splitTextByContainerRef.current.push(containerSplits);
-      });
-    };
-    const timeoutId = setTimeout(initializeSplitText, 100);
-
-    return () => {
-      clearTimeout(timeoutId);
-      lenis.destroy();
-      splitTextByContainerRef.current.forEach((containerSplits) => {
-        containerSplits.forEach((split) => split.revert());
-      });
-    };
-  }, []);
-
-  // ✅ Scroll behavior — hide burger on scroll down, show on scroll up
-  useEffect(() => {
-    let lastScrollY = window.scrollY;
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      setShowBurger(currentScrollY <= lastScrollY || currentScrollY < 10);
-      lastScrollY = currentScrollY;
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const handleMenuToggle = () => {
-    if (isAnimating) return;
-
-    if (!isMenuOpen) {
-      setIsAnimating(true);
-      lenisRef.current.stop();
-
-      const tl = gsap.timeline();
-      tl.to(menuToggleLabelRef.current, {
-        y: "-110%",
-        duration: 1,
-        ease: "hop",
-      })
-        .to(
-          menuOverlayRef.current,
-          {
-            clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
-            duration: 1,
-            ease: "hop",
-          },
-          "<",
-        )
-        .to(
-          menuOverlayContentRef.current,
-          {
-            yPercent: 0,
-            duration: 1,
-            ease: "hop",
-          },
-          "<",
-        )
-        .to(
-          menuMediaWrapperRef.current,
-          {
-            opacity: 1,
-            duration: 0.75,
-            ease: "power2.out",
-            delay: 0.5,
-          },
-          "<",
-        );
-
-      splitTextByContainerRef.current.forEach((containerSplits) => {
-        const copyLines = containerSplits.flatMap((split) => split.lines);
-        tl.to(
-          copyLines,
-          {
-            y: "0%",
-            duration: 2,
-            ease: "hop",
-            stagger: -0.075,
-          },
-          -0.15,
-        );
-      });
-
-      hamburgerIconRef.current.classList.add("active");
-
-      tl.call(() => {
-        setIsAnimating(false);
-      });
-
-      setIsMenuOpen(true);
-    } else {
-      setIsAnimating(true);
-      hamburgerIconRef.current.classList.remove("active");
-
-      const tl = gsap.timeline();
-      tl.to(menuOverlayRef.current, {
-        clipPath: "polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)",
-        duration: 1,
-        ease: "hop",
-      })
-        .to(
-          menuOverlayContentRef.current,
-          {
-            yPercent: -50,
-            duration: 1,
-            ease: "hop",
-          },
-          "<",
-        )
-        .to(
-          menuToggleLabelRef.current,
-          {
-            y: "0%",
-            duration: 1,
-            ease: "hop",
-          },
-          "<",
-        )
-        .to(
-          menuColRefs.current,
-          {
-            opacity: 0.25,
-            duration: 1,
-            ease: "hop",
-          },
-          "<",
-        );
-
-      tl.call(() => {
-        splitTextByContainerRef.current.forEach((containerSplits) => {
-          const copyLines = containerSplits.flatMap((split) => split.lines);
-          gsap.set(copyLines, { y: "-110%" });
-        });
-        gsap.set(menuColRefs.current, { opacity: 1 });
-        gsap.set(menuMediaWrapperRef.current, { opacity: 0 });
-        setIsAnimating(false);
-        lenisRef.current.start();
-      });
-
-      setIsMenuOpen(false);
+    closingRef.current = gsap.to(dialogRef.current, {
+      clipPath: "inset(0 0 100% 0)",
+      duration: 0.35,
+      ease: "power3.inOut",
+      onComplete: () => dialogRef.current.close(),
+    });
+  };
+  const navigate = (target) => {
+    lenis?.start();
+    history.pushState(null, "", `#${target.id}`);
+    if (lenis)
+      lenis.scrollTo(target, { duration: 0.65, immediate: reducedMotion });
+    else
+      target.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth" });
+    target.focus({ preventScroll: true });
+  };
+  const onClose = () => {
+    setIsMenuOpen(false);
+    lenis?.start();
+    const target = destinationRef.current;
+    destinationRef.current = null;
+    if (target) navigate(target);
+    else menuButtonRef.current?.focus({ preventScroll: true });
+  };
+  const keepFocusInMenu = (event) => {
+    if (event.key !== "Tab") return;
+    const controls = Array.from(
+      dialogRef.current.querySelectorAll("a[href], button:not([disabled])"),
+    );
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
     }
   };
-
-  const menuItems = ["home", "words", "about", "work", "contact"];
+  const goToSection = (event, id) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+      return;
+    event.preventDefault();
+    const target = document.getElementById(id);
+    if (!target) return;
+    if (dialogRef.current.open) {
+      destinationRef.current = target;
+      closeMenu();
+    } else navigate(target);
+  };
 
   return (
-    <nav className="navbar">
-      <div className="menu-bar">
-        <div
-          className="menu-toggle-btn ml-auto"
-          ref={menuToggleBtnRef}
-          onClick={handleMenuToggle}
-          style={{
-            clipPath: showBurger ? "inset(0 0 0 0)" : "inset(0 100% 0 0)",
-            transition: "clip-path 0.3s ease",
-          }}
-        >
-          <div className="menu-toggle-label">
-            <p ref={menuToggleLabelRef}>Menu</p>
-          </div>
-          <div className="menu-hamburger-icon" ref={hamburgerIconRef}>
-            <span></span>
-            <span></span>
-          </div>
-        </div>
-      </div>
-      <div className="menu-overlay" ref={menuOverlayRef}>
-        <div className="menu-overlay-content" ref={menuOverlayContentRef}>
-          {/* Left Panel: Media */}
-          <div className="menu-media-panel" ref={menuMediaWrapperRef}>
-            <img 
-              src={activeImage} 
-              alt="Section Preview" 
-              className="menu-media-img"
-              ref={mediaImgRef}
-            />
-          </div>
-
-          {/* Right Panel: Links */}
-          <div className="menu-links-panel">
-            <div
-              className="menu-col flex-1 flex flex-col justify-center"
-              ref={(el) => (menuColRefs.current[0] = el)}
+    <>
+      <a href="#work" className="skip-link">
+        Skip to selected work
+      </a>
+      <nav
+        aria-label="Main navigation"
+        className="portfolio-nav fixed top-6 right-6 z-[60] flex items-center gap-1.5 text-black md:right-10"
+      >
+        <div className="hidden items-center gap-1 md:flex">
+          {["work", "about", "contact"].map((id) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              onClick={(event) => goToSection(event, id)}
+              className="bg-primary/95 hover:bg-primary flex min-h-9 items-center rounded-full border border-black/10 px-3 text-sm capitalize transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
             >
-                {menuItems.map((section, index) => (
-                <div key={index} className="menu-link capitalize">
-                  <StaggeredLink
-                    to={section}
-                    title={section}
-                    index={index}
-                    onClick={handleMenuToggle}
-                    onMouseEnter={() => {
-                      // Using the same high-end abstract image for all for now, 
-                      // but prepared for specific reveals.
-                      handleHover("/images/me.jpeg");
-                    }}
-                  />
-                </div>
+              {id}
+            </a>
+          ))}
+        </div>
+        <button
+          ref={menuButtonRef}
+          type="button"
+          aria-expanded={isMenuOpen}
+          aria-controls="portfolio-menu"
+          aria-haspopup="dialog"
+          onClick={openMenu}
+          className={menuControlClassName}
+        >
+          Menu{" "}
+          <span aria-hidden="true" className="flex w-3 flex-col gap-1">
+            <span className="h-px w-full bg-current" />
+            <span className="h-px w-full bg-current" />
+          </span>
+        </button>
+      </nav>
+      <dialog
+        ref={dialogRef}
+        id="portfolio-menu"
+        aria-labelledby="menu-title"
+        onClose={onClose}
+        onCancel={(event) => {
+          event.preventDefault();
+          closeMenu();
+        }}
+        onKeyDown={keepFocusInMenu}
+        data-lenis-prevent="true"
+        className="portfolio-dialog bg-primary text-black"
+      >
+        <div className="menu-shell flex min-h-full flex-col px-6 py-5 md:px-10 md:py-6">
+          <div className="flex items-center justify-between gap-4 border-b border-black/20 pb-5">
+            <h2 id="menu-title" className="text-sm tracking-wide">
+              M. UMAID{" "}
+              <span className="ml-3 hidden font-light text-black/50 sm:inline">
+                / Navigation
+              </span>
+            </h2>
+            <button
+              type="button"
+              autoFocus
+              onClick={closeMenu}
+              className={menuControlClassName}
+            >
+              Close{" "}
+              <span aria-hidden="true" className="relative h-3 w-3">
+                <span className="absolute top-1/2 left-0 h-px w-full rotate-45 bg-current" />
+                <span className="absolute top-1/2 left-0 h-px w-full -rotate-45 bg-current" />
+              </span>
+            </button>
+          </div>
+          <div className="grid flex-1 gap-6 py-6 lg:grid-cols-[1.65fr_0.85fr] lg:gap-24 lg:py-8">
+            <nav
+              aria-label="All sections"
+              className="flex flex-col justify-center"
+            >
+              {menuItems.map(({ id, title }, index) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  onClick={(event) => goToSection(event, id)}
+                  className="menu-section-link group flex items-baseline gap-5 border-b border-black/20 py-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black md:gap-8"
+                >
+                  <span
+                    className="text-sm font-light text-black/50"
+                    aria-hidden="true"
+                  >
+                    0{index + 1}
+                  </span>
+                  <span className="overflow-hidden pb-1">
+                    <span className="menu-link-label block text-[clamp(3rem,6.5vw,6.75rem)] leading-[1.04] font-light tracking-[-0.045em]">
+                      {title}
+                    </span>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="menu-link-arrow ml-auto self-center text-[clamp(1.75rem,3vw,3rem)] font-light"
+                  >
+                    ↗
+                  </span>
+                </a>
+              ))}
+              <div
+                data-menu-meta
+                className="mt-6 flex gap-6 text-base font-light text-black/65"
+              >
+                <a
+                  href="#home"
+                  onClick={(event) => goToSection(event, "home")}
+                  className="underline-offset-4 hover:underline focus-visible:outline-2"
+                >
+                  Home
+                </a>
+                <a
+                  href="#words"
+                  onClick={(event) => goToSection(event, "words")}
+                  className="underline-offset-4 hover:underline focus-visible:outline-2"
+                >
+                  Testimonials
+                </a>
+              </div>
+            </nav>
+            <div
+              data-menu-meta
+              className="flex flex-col justify-between gap-8 lg:border-l lg:border-black/20 lg:pl-10"
+            >
+              <div className="hidden lg:block">
+                <p className="mt-2 max-w-[12ch] text-4xl leading-tight font-light tracking-tight">
+                  Have something
+                  <br />
+                  in mind?
+                </p>
+                <p className="mt-4 text-base font-light text-black/60">
+                  Let’s make it happen.
+                </p>
+              </div>
+              <div>
+                <p className="mb-4 text-sm text-black/50">
+                  Start a conversation
+                </p>
+                <EmailContact linkClassName="text-base xl:text-lg" />
+              </div>
+            </div>
+          </div>
+          <div
+            data-menu-meta
+            className="flex flex-wrap items-center justify-between gap-5 border-t border-black/20 pt-5 text-sm font-light"
+          >
+            <p className="text-black/50">
+              Interfaces. Motion. A little personality.
+            </p>
+            <div className="flex flex-wrap gap-5">
+              {socials.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
+                >
+                  {social.name} <span aria-hidden="true">↗</span>
+                </a>
               ))}
             </div>
-
-            <div className="menu-footer">
-              <div
-                className="menu-col"
-                ref={(el) => (menuColRefs.current[1] = el)}
-              >
-                <div className="flex gap-4">
-                  {socials.map((social, index) => (
-                    <StaggeredSocial
-                      key={index}
-                      href={social.href}
-                      title={social.name}
-                      className="text-white/60 hover:text-white transition-colors"
-                    />
-                  ))}
-                </div>
-              </div>
-              <div
-                className="menu-col text-right"
-                ref={(el) => (menuColRefs.current[2] = el)}
-              >
-                <p className="opacity-40 uppercase tracking-widest text-xs mb-1">E-mail</p>
-                <p className="text-sm font-medium">muhammadumaid6@gmail.com</p>
-              </div>
-            </div>
           </div>
         </div>
-      </div>
-    </nav>
+      </dialog>
+    </>
   );
 };
 
