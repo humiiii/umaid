@@ -241,6 +241,11 @@ html:has(.site-loader) {
   font-weight: 400;
   letter-spacing: -0.065em;
 }
+.hero-role-heading > span {
+  /* Keep the reveal masks clear of the font's outer glyph strokes. */
+  padding-inline: 0.08em;
+  margin-inline: -0.08em;
+}
 .hero-role-heading > span:last-child {
   justify-self: end;
 }
