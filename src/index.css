@@ -223,6 +223,9 @@ footer[id]:focus {
 html:has(.portfolio-dialog[open]) {
   overflow: hidden;
 }
+html:has(.site-loader) {
+  overflow: hidden;
+}
 .contact-footer a:hover {
   color: var(--color-primary);
   text-decoration-color: var(--color-gold);
