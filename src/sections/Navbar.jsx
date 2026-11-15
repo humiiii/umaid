@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useLenis } from "lenis/react";
+import { MdArrowOutward } from "react-icons/md";
 import { socials } from "../constants";
 import EmailContact from "../components/EmailContact";
 import useReducedMotion from "../hooks/useReducedMotion";
@@ -220,9 +221,9 @@ const Navbar = () => {
                   </span>
                   <span
                     aria-hidden="true"
-                    className="menu-link-arrow ml-auto self-center text-[clamp(1.75rem,3vw,3rem)] font-light"
+                    className="menu-link-arrow ml-auto shrink-0 self-center text-[clamp(1.75rem,3vw,3rem)]"
                   >
-                    ↗
+                    <MdArrowOutward focusable="false" />
                   </span>
                 </a>
               ))}
@@ -284,7 +285,12 @@ const Navbar = () => {
                   rel="noopener noreferrer"
                   className="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
-                  {social.name} <span aria-hidden="true">↗</span>
+                  {social.name}{" "}
+                  <MdArrowOutward
+                    aria-hidden="true"
+                    focusable="false"
+                    className="inline-block size-4 align-text-bottom"
+                  />
                 </a>
               ))}
             </div>

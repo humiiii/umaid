@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { useLenis } from "lenis/react";
+import { MdSouthEast } from "react-icons/md";
 import gsap from "gsap";
 import ReactiveDots from "../components/ReactiveDots";
 import useReducedMotion from "../hooks/useReducedMotion";
@@ -107,12 +108,11 @@ export default function Hero({ start }) {
             className="hero-work-link group inline-flex min-h-11 items-center gap-10 text-base focus-visible:outline-2 focus-visible:outline-offset-4"
           >
             <span>Selected work</span>
-            <span
+            <MdSouthEast
               aria-hidden="true"
-              className="text-gold inline-block text-2xl transition-transform duration-300 group-hover:translate-x-1 group-hover:translate-y-1 group-focus-visible:translate-x-1 group-focus-visible:translate-y-1"
-            >
-              ↘
-            </span>
+              focusable="false"
+              className="text-gold size-6 shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:translate-y-1 group-focus-visible:translate-x-1 group-focus-visible:translate-y-1"
+            />
           </a>
         </div>
       </div>
