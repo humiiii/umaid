@@ -1,0 +1,6 @@
+# Design references for this portfolio project.
+[mcp_servers.awwwards]
+command = "npx"
+args = ["-y", "awwwards-mcp@1.19.0"]
+startup_timeout_sec = 60
+tool_timeout_sec = 120
