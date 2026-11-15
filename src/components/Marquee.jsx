@@ -8,6 +8,7 @@ const Marquee = ({
   className = "text-white bg-black",
   icon = "mdi:star-four-points",
   iconClassName = "",
+  separatorIcon: SeparatorIcon,
   reverse = false,
   speed = 1.3,
   decorative = false,
@@ -62,7 +63,15 @@ const Marquee = ({
           }
         >
           <span className={reducedMotion ? "mr-5" : "mr-12"}>{text}</span>
-          <Icon aria-hidden="true" icon={icon} className={iconClassName} />
+          {SeparatorIcon ? (
+            <SeparatorIcon
+              aria-hidden="true"
+              focusable="false"
+              className={iconClassName}
+            />
+          ) : (
+            <Icon aria-hidden="true" icon={icon} className={iconClassName} />
+          )}
         </span>
       ))}
     </div>
