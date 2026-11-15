@@ -112,7 +112,7 @@ const Works = () => {
               onPointerMove={movePreview}
               onPointerLeave={hidePreview}
               onClick={hidePreview}
-              className="group hover:text-DarkLava block border-t border-black/40 py-6 transition-colors last:border-b focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+              className="project-row group relative isolate block overflow-hidden border-t border-black/40 px-4 py-6 last:border-b focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black md:px-6"
             >
               <div className="mb-2 flex items-start justify-between gap-4">
                 <h4 className="text-[26px] leading-tight font-light lg:text-[32px]">
