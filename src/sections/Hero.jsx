@@ -95,7 +95,7 @@ export default function Hero({ start }) {
             <p className="text-sm font-light text-black/55">M. Umaid Rather</p>
             <a
               href="mailto:muhammadumaid6@gmail.com"
-              className="hero-email w-fit text-base font-light break-all underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
+              className="hero-email hover:text-gold w-fit text-base font-light break-all underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
             >
               muhammadumaid6@gmail.com
             </a>
@@ -109,7 +109,7 @@ export default function Hero({ start }) {
             <span>Selected work</span>
             <span
               aria-hidden="true"
-              className="inline-block text-2xl transition-transform duration-300 group-hover:translate-x-1 group-hover:translate-y-1 group-focus-visible:translate-x-1 group-focus-visible:translate-y-1"
+              className="text-gold inline-block text-2xl transition-transform duration-300 group-hover:translate-x-1 group-hover:translate-y-1 group-focus-visible:translate-x-1 group-focus-visible:translate-y-1"
             >
               ↘
             </span>

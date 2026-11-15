@@ -111,7 +111,7 @@
   --color-primary: #e5e5e0;
   --color-DarkLava: #393632;
   --color-SageGray: #8b8b73;
-  --color-gold: #cfa355;
+  --color-gold: #8a621f;
   --color-bg: #171717;
   --color-fg: #fff;
   --color-menu-bg: #0f0f0f;
@@ -213,7 +213,7 @@ footer[id]:focus {
     transform 300ms;
 }
 .menu-section-link:is(:hover, :focus-visible) .menu-link-label {
-  color: #8a621f;
+  color: var(--color-gold);
   padding-left: 0.15em;
 }
 .menu-section-link:is(:hover, :focus-visible) .menu-link-arrow {
@@ -262,6 +262,7 @@ html:has(.site-loader) {
   margin-top: 1.25rem;
   font-size: 1rem;
   letter-spacing: 0;
+  color: var(--color-gold);
 }
 .hero-passage-cite::before {
   content: "";
