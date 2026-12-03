@@ -22,16 +22,10 @@ This is a modern, interactive portfolio website built with React and Vite. It sh
 **Additional Libraries:**
 
 - @gsap/react
-- @react-three/drei
-- @react-three/fiber
 - @tailwindcss/vite
 - lenis
-- maath
 - react-dom
 - react-icons
-- react-responsive
-- react-scroll
-- three
 
 **Dev Tools:**
 
@@ -46,7 +40,7 @@ This is a modern, interactive portfolio website built with React and Vite. It sh
 - `src/sections/` — Main page sections (Hero, Navbar, Services, etc.)
 - `src/components/` — Reusable UI components
 - `src/constants/` — Data for works, projects, and socials
-- `public/assets/` — Images and backgrounds
+- `public/assets/` — Project images and favicon
 - `public/fonts/` — Custom font files (Amiamie family)
 
 ## How to Run
