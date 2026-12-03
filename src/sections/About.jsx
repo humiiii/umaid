@@ -123,10 +123,10 @@ const About = () => {
           className="w-full max-w-[28rem] lg:justify-self-end"
         >
           <img
-            width="3024"
-            height="4032"
+            width="1200"
+            height="1600"
             className="aspect-[4/5] w-full rounded-2xl object-cover object-[50%_62%]"
-            src="/images/me.jpeg"
+            src="/images/me.webp"
             alt="Portrait of M. Umaid Rather beside a lake"
             loading="lazy"
           />

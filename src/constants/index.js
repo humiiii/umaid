@@ -77,7 +77,7 @@ export const projects = [
     name: "AI4Bharat",
     role: "Project Associate",
     href: "https://ai4bharat.iitm.ac.in/",
-    image: "/assets/projects/ai4bharat.png",
+    image: "/assets/projects/ai4bharat.webp",
     frameworks: ["React", "Next.js", "Redux", "Django", "MUI"],
   },
   {
