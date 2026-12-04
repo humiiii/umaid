@@ -12,37 +12,39 @@ const AnimatedHeader = ({
   title,
   text,
   textColor,
-  start = false,
-  withScrollTrigger = false,
   as: headingTag = "h2",
 }) => {
   const headerRef = useRef(null);
   const reducedMotion = useReducedMotion();
+
+  // Reveal the eyebrow and title once the header scrolls into view.
+  // The text lines below animate themselves, so they aren't moved twice.
   useGSAP(
     () => {
-      if (reducedMotion || (!start && !withScrollTrigger)) return;
-      gsap.from(headerRef.current, {
+      if (reducedMotion) return;
+      gsap.from("[data-header-reveal]", {
         y: 24,
+        autoAlpha: 0,
         duration: 1.2,
+        stagger: 0.08,
         ease: "power3.out",
-        scrollTrigger:
-          withScrollTrigger && !start
-            ? { trigger: headerRef.current, start: "top 85%", once: true }
-            : undefined,
+        scrollTrigger: {
+          trigger: headerRef.current,
+          start: "top 85%",
+          once: true,
+        },
       });
     },
-    {
-      scope: headerRef,
-      dependencies: [start, withScrollTrigger, reducedMotion],
-      revertOnUpdate: true,
-    },
+    { scope: headerRef, dependencies: [reducedMotion], revertOnUpdate: true },
   );
 
   return (
     <div ref={headerRef} className={textColor}>
       <div className="flex flex-col gap-10 pt-16 sm:gap-16">
-        <p className="px-6 text-base font-light md:px-10">{subTitle}</p>
-        <div className="px-6 md:px-10">
+        <p data-header-reveal className="px-6 text-base font-light md:px-10">
+          {subTitle}
+        </p>
+        <div data-header-reveal className="px-6 md:px-10">
           {createElement(
             headingTag,
             { className: "banner-text-responsive pb-2 uppercase sm:pb-4" },

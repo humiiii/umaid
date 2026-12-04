@@ -6,19 +6,17 @@ import useReducedMotion from "../hooks/useReducedMotion";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const AnimatedTextLines = ({
-  text,
-  className = "",
-  animateOnScroll = false,
-}) => {
+// Splits text on "\n" and reveals the lines one after another on scroll.
+const AnimatedTextLines = ({ text, className = "" }) => {
   const containerRef = useRef(null);
   const reducedMotion = useReducedMotion();
 
   useGSAP(
     () => {
-      if (!animateOnScroll || reducedMotion) return;
+      if (reducedMotion) return;
       gsap.from(containerRef.current.children, {
         y: 24,
+        autoAlpha: 0,
         duration: 1.2,
         stagger: 0.1,
         ease: "power3.out",
@@ -31,7 +29,7 @@ const AnimatedTextLines = ({
     },
     {
       scope: containerRef,
-      dependencies: [animateOnScroll, reducedMotion],
+      dependencies: [reducedMotion],
       revertOnUpdate: true,
     },
   );

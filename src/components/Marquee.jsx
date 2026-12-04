@@ -1,4 +1,3 @@
-import { Icon } from "@iconify/react";
 import gsap from "gsap";
 import { useEffect, useRef, useState } from "react";
 import useReducedMotion from "../hooks/useReducedMotion";
@@ -6,9 +5,8 @@ import useReducedMotion from "../hooks/useReducedMotion";
 const Marquee = ({
   items,
   className = "text-white bg-black",
-  icon = "mdi:star-four-points",
   iconClassName = "",
-  separatorIcon: SeparatorIcon,
+  separatorIcon,
   reverse = false,
   speed = 1.3,
   decorative = false,
@@ -20,6 +18,7 @@ const Marquee = ({
   const reducedMotion = useReducedMotion();
   const [focused, setFocused] = useState(false);
   const TrackWrapper = href ? "a" : "div";
+  const SeparatorIcon = separatorIcon;
 
   useEffect(() => {
     if (reducedMotion) {
@@ -63,15 +62,11 @@ const Marquee = ({
           }
         >
           <span className={reducedMotion ? "mr-5" : "mr-12"}>{text}</span>
-          {SeparatorIcon ? (
-            <SeparatorIcon
-              aria-hidden="true"
-              focusable="false"
-              className={iconClassName}
-            />
-          ) : (
-            <Icon aria-hidden="true" icon={icon} className={iconClassName} />
-          )}
+          <SeparatorIcon
+            aria-hidden="true"
+            focusable="false"
+            className={iconClassName}
+          />
         </span>
       ))}
     </div>

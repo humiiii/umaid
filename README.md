@@ -1,65 +1,68 @@
-# Portfolio of M Umaid Rather
+# M. Umaid Rather — Portfolio
 
-This is a modern, interactive portfolio website built with React and Vite. It showcases the work, skills, and projects of M Umaid Rather, with a focus on frontend development, UI/UX, and web animation.
+Personal portfolio of M. Umaid Rather, a frontend developer. It's a single-page site with an intro loader, selected work, expertise, an about section, testimonials and a contact footer.
+
+Live: [umaidrather.vercel.app](https://umaidrather.vercel.app/)
 
 ## Features
 
-- Animated sections using GSAP and ScrollTrigger
-- Custom fonts and responsive design
-- Project gallery with images and tech stack
-- Testimonials/endorsements
-- Modern, clean UI with Tailwind CSS
+- Typographic intro loader that hands off into the hero
+- Hero with a canvas dot grid that reacts to the mouse (it only redraws while the dots are moving)
+- Selected work: two featured projects, a "More projects" list with a sliding screenshot preview on hover, and a case-study dialog
+- Scroll reveals and smooth scrolling with GSAP ScrollTrigger and Lenis
+- Full-screen menu dialog that keeps keyboard focus inside it
+- Accessibility: skip link, visible focus styles, and `prefers-reduced-motion` support throughout
+- Copy-to-clipboard email button
+- Vercel Analytics
 
-## Tech Stack
+## Tech stack
 
-**Core:**
+- [React 19](https://react.dev/) + [Vite 6](https://vite.dev/)
+- [Tailwind CSS 4](https://tailwindcss.com/) (via `@tailwindcss/vite`)
+- [GSAP](https://gsap.com/) + `@gsap/react` (ScrollTrigger)
+- [Lenis](https://lenis.darkroom.engineering/) smooth scrolling
+- [react-icons](https://react-icons.github.io/react-icons/)
+- `@vercel/analytics`
+- ESLint and Prettier (with `prettier-plugin-tailwindcss`)
 
-- React
-- Vite
-- Tailwind CSS
-- GSAP (GreenSock Animation Platform)
+## Project structure
 
-**Additional Libraries:**
+```
+src/
+  App.jsx            Page layout, loader → hero handoff, Lenis setup
+  sections/          Navbar, Hero, Works, Services (Expertise), About, Words (Testimonials), Banner, Contact
+  components/        SiteLoader, ReactiveDots, AnimatedHeader, AnimatedTextLines, Marquee, EmailContact
+  constants/         Projects, testimonials and social links
+  hooks/             useReducedMotion
+  index.css          Fonts, theme colours and section styles
+public/
+  assets/            Favicon and project screenshots
+  fonts/amiamie/     Amiamie font family (woff2)
+  images/            Portrait
+  og-image.png       Social preview image (1200 × 630)
+```
 
-- @gsap/react
-- @tailwindcss/vite
-- lenis
-- react-dom
-- react-icons
+To add or edit projects, testimonials or social links, change `src/constants/index.js`.
 
-**Dev Tools:**
+## Running locally
 
-- ESLint
-- Prettier
-- gh-pages
-- @vitejs/plugin-react
-- @iconify/react
+```sh
+npm install
+npm run dev       # http://localhost:5173
+```
 
-## Project Structure
+Other scripts:
 
-- `src/sections/` — Main page sections (Hero, Navbar, Services, etc.)
-- `src/components/` — Reusable UI components
-- `src/constants/` — Data for works, projects, and socials
-- `public/assets/` — Project images and favicon
-- `public/fonts/` — Custom font files (Amiamie family)
+```sh
+npm run build     # production build in dist/
+npm run preview   # serve the production build
+npm run lint      # ESLint
+```
 
-## How to Run
+## Deployment
 
-1. Clone the repository
-2. Install dependencies:
-   ```sh
-   npm install
-   ```
-3. Start the development server:
-   ```sh
-   npm run dev
-   ```
-4. Open [http://localhost:5173](http://localhost:5173) in your browser
+The site is deployed on Vercel. `vercel.json` rewrites every route to `index.html`.
 
 ## Credits
 
-- Inspired by and adapted from the work of [Ali Sanati](https://github.com/Ali-Sanati)
-
----
-
-Feel free to explore, use, or adapt this portfolio for your own needs. If you like it, consider giving credit to the original inspiration!
+The original layout was inspired by and adapted from the work of [Ali Sanati](https://github.com/Ali-Sanati).
