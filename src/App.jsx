@@ -12,15 +12,18 @@ import SiteLoader from "./components/SiteLoader";
 import { Analytics } from "@vercel/analytics/react";
 import useReducedMotion from "./hooks/useReducedMotion";
 
+// The loader plays on every page load, but never with reduced motion.
+function shouldPlayLoader() {
+  return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 const App = () => {
   const reducedMotion = useReducedMotion();
-  const [isReady, setIsReady] = useState(false);
-  const [heroStart, setHeroStart] = useState(false);
-  const revealHero = useCallback(() => setHeroStart(true), []);
-  const finishLoading = useCallback(() => {
-    setHeroStart(true);
-    setIsReady(true);
-  }, []);
+  const [withLoader] = useState(shouldPlayLoader);
+  const [loading, setLoading] = useState(withLoader);
+  const [heroStart, setHeroStart] = useState(!withLoader);
+  const handoff = useCallback(() => setHeroStart(true), []);
+  const land = useCallback(() => setLoading(false), []);
 
   return (
     <ReactLenis
@@ -30,12 +33,10 @@ const App = () => {
         smoothWheel: !reducedMotion,
       }}
     >
-      {!isReady && (
-        <SiteLoader onReveal={revealHero} onComplete={finishLoading} />
-      )}
-      <main inert={!isReady}>
+      {loading && <SiteLoader onHandoff={handoff} onLand={land} />}
+      <main inert={loading}>
         <Navbar />
-        <Hero start={heroStart} />
+        <Hero start={heroStart} landed={!loading} withLoader={withLoader} />
         <Works />
         <Services />
         <About />

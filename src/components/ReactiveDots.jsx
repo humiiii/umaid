@@ -48,7 +48,8 @@ export default function ReactiveDots() {
           moving = true;
         context.beginPath();
         context.arc(dot.x, dot.y, 1.05 + influence * 0.65, 0, Math.PI * 2);
-        context.fillStyle = `rgba(35, 35, 30, ${0.38 + influence * 0.38})`;
+        // Lake slate, darkening as the pointer pushes the dots aside.
+        context.fillStyle = `rgba(46, 58, 64, ${0.34 + influence * 0.4})`;
         context.fill();
       }
       if (moving) frame = requestAnimationFrame(draw);
